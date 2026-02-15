@@ -1,0 +1,72 @@
+{
+  "info": {
+    "name": "Car Rental API",
+    "description": "API for Car Rental application - Get available cars and create bookings",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Available Cars",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/cars?from=2026-02-25&to=2026-02-27",
+          "host": ["{{base_url}}"],
+          "path": ["api", "cars"],
+          "query": [
+            {
+              "key": "from",
+              "value": "2026-02-25"
+            },
+            {
+              "key": "to",
+              "value": "2026-02-27"
+            }
+          ]
+        },
+        "description": "Retrieve list of available cars for given date range. Query params: from (start date), to (end date)."
+      },
+      "response": []
+    },
+    {
+      "name": "Create Booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"car_id\": 2,\n  \"from\": \"2026-02-25\",\n  \"to\": \"2026-02-27\",\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"address\": \"456 Elm St\",\n  \"phone\": \"098-765-4321\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/bookings",
+          "host": ["{{base_url}}"],
+          "path": ["api", "bookings"]
+        },
+        "description": "Create a new booking. Body: car_id, from, to, name, email, address, phone."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ]
+}
